@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Página estilo video</title>
+  <style>
+    :root{--bg:#0f1724;--accent:#ff6baf;--card:#111827}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(180deg,#071029 0%, #0f1724 100%);color:#eef2ff;display:flex;align-items:center;justify-content:center;min-height:100vh}
+    .container{width:100%;max-width:980px;padding:28px}
+    .hero{background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border-radius:18px;padding:28px;display:grid;grid-template-columns:1fr 380px;gap:20px;align-items:center}
+    h1{margin:0 0 6px;font-size:28px;letter-spacing:-0.02em}
+    p.lead{margin:0 0 18px;opacity:0.85}
+
+    /* Video box */
+    .video-box{border-radius:12px;overflow:hidden;box-shadow:0 8px 30px rgba(2,6,23,0.6);background:#000}
+    video{display:block;width:100%;height:auto}
+
+    /* Right panel with gift/button and cards */
+    .side{display:flex;flex-direction:column;gap:14px}
+    .gift{background:linear-gradient(135deg,var(--accent),#7b61ff);padding:12px;border-radius:12px;text-align:center;cursor:pointer;user-select:none}
+    .gift h3{margin:0;font-size:18px}
+    .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    .card{background:var(--card);padding:12px;border-radius:10px;min-height:56px;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(8px);transition:all .45s cubic-bezier(.2,.9,.2,1)}
+    .card.show{opacity:1;transform:none}
+
+    /* final message */
+    .final{display:none;padding:14px;border-radius:10px;text-align:center}
+    .final.show{display:block}
+
+    /* small responsive */
+    @media (max-width:860px){.hero{grid-template-columns:1fr;}.side{order:2}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div>
+        <h1>Lo que pienso</h1>
+        <p class="lead">Lo que pienso al escuchar músicas como estas, es en tu nombre, tu rostro, y todo de ti que te hace perfecta, como dice en la canción simplemente eres todo lo que quiero, te me haces tan linda con cada cosa que haces que cada vez pienso más eso. Y bueno la musica de abajo es de la que hablo.</p>
+
+        <div class="video-box">
+          <!-- Reemplaza 'video.mp4' por el nombre de tu archivo de video -->
+          <video id="mainVideo" src="Lyrics).mp4" controls loop playsinline></video>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="gift" id="giftBtn">
+          <h3>🎁 Haz clic aquí para abrir</h3>
+          <small>10 mensajitos muy bonitos</small>
+        </div>
+
+        <div class="cards" id="cardsContainer">
+          <!-- cards serán generadas por JS -->
+        </div>
+
+        <div class="final" id="finalMsg">
+          <h3>¡Mensaje final!</h3>
+          <p>No me denuncies 😭</p>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // Mensajes de ejemplo (puedes cambiarlos por los tuyos)
+    const mensajes = [
+      "Me reencantan tus ojitos",
+      "No existen días feos estando contigo",
+      "Eres lo mejor de este año",
+      "Con tenerte cerca me das mucha tranquilidad",
+      "Te amo más que Papanoel a los niños que se portan bien",
+      "Mis ojos difuminan el fondo cada que te miran",
+      "Eres inteligentisisisima",
+      "Me encantan tus pestañas",
+      "Quiero demostrarte todo lo que te quiero",
+      "Mi parte favorita del dia es cuando estás cerca"
+    ];
+
+    const cardsContainer = document.getElementById('cardsContainer');
+    const giftBtn = document.getElementById('giftBtn');
+    const finalMsg = document.getElementById('finalMsg');
+
+    // crear tarjetas vacías
+    for(let i=0;i<10;i++){
+      const c = document.createElement('div');
+      c.className='card';
+      c.id='card-'+i;
+      c.innerHTML = '<strong>Cartilla ' + (i+1) + '</strong>';
+      cardsContainer.appendChild(c);
+    }
+
+    // al hacer click, mostrar cartillas una por una
+    giftBtn.addEventListener('click', async ()=>{
+      giftBtn.style.pointerEvents='none';
+      for(let i=0;i<10;i++){
+        const card = document.getElementById('card-'+i);
+        // agregar texto
+        card.textContent = mensajes[i] || ('Cartilla ' + (i+1));
+        // efecto delay
+        await new Promise(r=>setTimeout(r, 420));
+        card.classList.add('show');
+      }
+      // mostrar mensaje final
+      finalMsg.classList.add('show');
+    });
+
+    // pequeño ajuste: reproducir el video automáticamente (si el navegador lo permite) y silenciar
+    const v = document.getElementById('mainVideo');
+    v.muted = true; // ayuda a autoplay en muchos navegadores
+    v.play().catch(()=>{});
+  </script>
+</body>
+</html>
